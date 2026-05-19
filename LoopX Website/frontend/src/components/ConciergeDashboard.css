@@ -1,0 +1,279 @@
+/* ============== Concierge Dashboard ============== */
+.concierge-page {
+  min-height: calc(100vh - 80px);
+  padding: 4rem 1.5rem 5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  color: #F5F0E8;
+}
+
+/* Hero */
+.concierge-hero { text-align: center; margin-bottom: 2.5rem; }
+.concierge-eyebrow {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #4cc97a;
+  margin-bottom: 1rem;
+}
+.concierge-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #C9A84C 0%, #F0C040 50%, #8B6F2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0 0 0.6rem;
+}
+.concierge-tagline {
+  color: rgba(245, 240, 232, 0.7);
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Stats */
+.concierge-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  background: linear-gradient(180deg, rgba(201,168,76,0.08), rgba(20,16,12,0.6));
+  border: 1px solid rgba(19, 241, 60, 0.25);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #C9A84C;
+}
+.stat-card strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+.stat-sub {
+  font-size: 0.8rem;
+  color: rgba(245, 240, 232, 0.55);
+}
+
+/* Tabs */
+.concierge-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+.concierge-tab {
+  background: transparent;
+  border: none;
+  color: rgba(245, 240, 232, 0.6);
+  padding: 0.8rem 1.4rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.concierge-tab:hover { color: #F5F0E8; }
+.concierge-tab.active { color: #032fdb; border-bottom-color: #C9A84C; }
+
+/* Toolbar */
+.concierge-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.concierge-search {
+  flex: 1 1 260px;
+  background: rgba(20, 16, 12, 0.6);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  color: #F5F0E8;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+}
+.concierge-search:focus { outline: none; border-color: #C9A84C; }
+.concierge-filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.filter-chip {
+  background: transparent;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  color: rgba(245, 240, 232, 0.7);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-chip:hover { color: #F5F0E8; border-color: #C9A84C; }
+.filter-chip.active { background: rgba(201, 168, 76, 0.18); color: #F0C040; border-color: #C9A84C; }
+.concierge-refresh {
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: #F0C040;
+  padding: 0.6rem 1.1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.concierge-refresh:disabled { opacity: 0.5; cursor: wait; }
+
+.admin-filter-select {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  color: #f3e6c4;
+  padding: 0.6rem 2.2rem 0.6rem 0.9rem;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #C9A84C 50%),
+                    linear-gradient(135deg, #C9A84C 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  margin-left: auto;
+}
+.admin-filter-select:hover  { border-color: rgba(201, 168, 76, 0.7); }
+.admin-filter-select:focus  { outline: none; border-color: #F0C040; }
+.admin-filter-select option { background: #1a1410; color: #f3e6c4; }
+
+/* Error banner */
+.concierge-error {
+  background: rgba(180, 60, 60, 0.15);
+  border: 1px solid rgba(180, 60, 60, 0.4);
+  color: #f5c2c2;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+/* Card / Table */
+.concierge-card {
+  background: rgba(20, 16, 12, 0.55);
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.concierge-table-wrap { overflow-x: auto; }
+.concierge-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+.concierge-table th,
+.concierge-table td {
+  text-align: left;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+}
+.concierge-table th {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #C9A84C;
+  background: rgba(201, 168, 76, 0.05);
+  font-weight: 500;
+}
+.concierge-table tr:last-child td { border-bottom: none; }
+.concierge-table tr:hover td { background: rgba(201, 168, 76, 0.04); }
+.concierge-table .mono { font-family: 'JetBrains Mono', monospace; }
+.concierge-table .muted { color: rgba(245, 240, 232, 0.55); font-size: 0.82rem; }
+.concierge-table .empty {
+  text-align: center;
+  color: rgba(245, 240, 232, 0.5);
+  padding: 2rem 1rem;
+}
+
+/* Status pills */
+.status-pill, .tier-pill, .stock-pill {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.status-pending        { background: rgba(245, 158, 11, 0.15);  color: #f5b042; border-color: rgba(245, 158, 11, 0.4); }
+.status-authenticating { background: rgba(96, 165, 250, 0.15);  color: #8ab8f5; border-color: rgba(96, 165, 250, 0.4); }
+.status-shipped        { background: rgba(168, 85, 247, 0.15);  color: #c89cf5; border-color: rgba(168, 85, 247, 0.4); }
+.status-delivered      { background: rgba(74, 222, 128, 0.15);  color: #8ad9a3; border-color: rgba(74, 222, 128, 0.4); }
+
+.tier-silver   { background: rgba(192,192,192,0.12); color: #d8d8d8; border-color: rgba(192,192,192,0.4); }
+.tier-gold     { background: rgba(240,192,64,0.15);  color: #F0C040; border-color: rgba(240,192,64,0.5); }
+.tier-platinum { background: rgba(220,230,240,0.15); color: #f0f4f8; border-color: rgba(220,230,240,0.5); }
+
+.stock-ok   { background: rgba(74, 222, 128, 0.12); color: #8ad9a3; border-color: rgba(74,222,128,0.4); }
+.stock-low  { background: rgba(245, 158, 11, 0.15); color: #f5b042; border-color: rgba(245,158,11,0.4); }
+.stock-oos  { background: rgba(180, 60, 60, 0.18);  color: #f5a3a3; border-color: rgba(180,60,60,0.5); }
+
+/* Action button */
+.concierge-action {
+  background: linear-gradient(135deg, rgba(201,168,76,0.25), rgba(240,192,64,0.18));
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  color: #F0C040;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.concierge-action:hover { background: rgba(201, 168, 76, 0.3); }
+.concierge-action:disabled { opacity: 0.55; cursor: wait; }
+
+/* Footer */
+.concierge-footer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.concierge-link-btn {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.concierge-link-btn.ghost {
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: #F0C040;
+}
+.concierge-link-btn.ghost:hover { background: rgba(201, 168, 76, 0.1); }
+
+@media (max-width: 600px) {
+  .concierge-page { padding: 2.5rem 1rem 3rem; }
+  .concierge-table th, .concierge-table td { padding: 0.7rem 0.8rem; font-size: 0.82rem; }
+}

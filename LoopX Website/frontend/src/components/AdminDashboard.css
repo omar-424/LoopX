@@ -1,0 +1,299 @@
+/* AdminDashboard — extends the concierge dashboard look-and-feel.
+   The .concierge-* classes from ConciergeDashboard.css are reused via
+   a side-by-side import in AdminDashboard.js. */
+
+.admin-page { color: #F5F0E8; }
+
+/* Tab counts pill */
+.admin-tab-count {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  background: rgba(201, 168, 76, 0.18);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 999px;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #F0C040;
+  vertical-align: middle;
+}
+.concierge-tab.active .admin-tab-count {
+  background: rgba(240, 192, 64, 0.3);
+  border-color: rgba(240, 192, 64, 0.6);
+}
+
+/* Result count next to search */
+.admin-result-count {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 232, 0.55);
+  white-space: nowrap;
+}
+
+/* Status filter row (orders tab) */
+.admin-status-filters {
+  margin-top: -0.4rem;
+  margin-bottom: 1rem;
+}
+
+.admin-toolbar-right { display: flex; gap: 0.6rem; align-items: center; margin-left: auto; }
+
+.admin-filter-select {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  color: #f3e6c4;
+  padding: 0.6rem 2.2rem 0.6rem 0.9rem;
+  border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #C9A84C 50%),
+                    linear-gradient(135deg, #C9A84C 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.admin-filter-select:hover  { border-color: rgba(201, 168, 76, 0.7); }
+.admin-filter-select:focus  { outline: none; border-color: #F0C040; }
+.admin-filter-select option { background: #1a1410; color: #f3e6c4; }
+
+.admin-create-btn {
+  background: linear-gradient(135deg, #C9A84C 0%, #F0C040 100%);
+  border: none;
+  color: #1a1410;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: filter 0.2s, transform 0.15s;
+}
+.admin-create-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.admin-create-btn:disabled { opacity: 0.5; cursor: wait; transform: none; }
+
+.admin-add-column-btn {
+  background: transparent;
+  color: #C9A84C;
+  border: 1px solid rgba(201, 168, 76, 0.55);
+}
+.admin-add-column-btn:hover { background: rgba(201, 168, 76, 0.10); }
+
+/* Tiny "×" affordance on admin-added column headers (lets the admin drop
+   the column). Only rendered for extras — baseline columns never get this. */
+.admin-extra-th {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.admin-col-drop {
+  background: transparent;
+  color: #b85c5c;
+  border: 1px solid rgba(184, 92, 92, 0.45);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  line-height: 14px;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.admin-col-drop:hover { background: rgba(184, 92, 92, 0.15); color: #d97676; }
+
+/* Manage-columns modal list */
+.admin-col-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 16px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.admin-col-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.admin-col-info { font-size: 14px; }
+.admin-col-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8a8a8a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.admin-action-group { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.admin-action {
+  background: transparent;
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  color: #F0C040;
+  padding: 0.4rem 0.8rem;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.admin-action:hover { background: rgba(201, 168, 76, 0.12); }
+.admin-action.danger {
+  border-color: rgba(220, 80, 80, 0.5);
+  color: #f5a3a3;
+}
+.admin-action.danger:hover { background: rgba(220, 80, 80, 0.15); }
+.admin-action:disabled { opacity: 0.5; cursor: wait; }
+
+/* Modal */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 4, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+  animation: admin-fade 0.2s ease-out;
+}
+@keyframes admin-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.admin-modal {
+  background: linear-gradient(180deg, #1d1813 0%, #14100c 100%);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 2rem;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.admin-modal h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  background: linear-gradient(135deg, #C9A84C, #F0C040);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0 0 0.4rem;
+}
+.admin-modal-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #C9A84C;
+  margin-bottom: 0.4rem;
+}
+.admin-modal-sub {
+  color: rgba(245, 240, 232, 0.6);
+  font-size: 0.85rem;
+  margin: 0 0 1.4rem;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem 1rem;
+}
+.admin-form-grid .full { grid-column: 1 / -1; }
+
+.admin-field { display: flex; flex-direction: column; gap: 0.35rem; }
+.admin-field label {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #C9A84C;
+}
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+  background: rgba(20, 16, 12, 0.7);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  color: #F5F0E8;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+}
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus {
+  outline: none;
+  border-color: #C9A84C;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15);
+}
+
+.admin-modal-error {
+  background: rgba(180, 60, 60, 0.15);
+  border: 1px solid rgba(180, 60, 60, 0.4);
+  color: #f5c2c2;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+}
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.15);
+}
+.admin-modal-cancel {
+  background: transparent;
+  border: 1px solid rgba(245, 240, 232, 0.25);
+  color: rgba(245, 240, 232, 0.75);
+  padding: 0.65rem 1.3rem;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.admin-modal-cancel:hover { background: rgba(245, 240, 232, 0.06); color: #F5F0E8; }
+.admin-modal-save {
+  background: linear-gradient(135deg, #C9A84C, #F0C040);
+  border: none;
+  color: #1a1410;
+  padding: 0.65rem 1.5rem;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.admin-modal-save:hover { filter: brightness(1.08); }
+.admin-modal-save:disabled { opacity: 0.5; cursor: wait; }
+
+@media (max-width: 600px) {
+  .admin-form-grid { grid-template-columns: 1fr; }
+  .admin-modal { padding: 1.4rem; }
+}

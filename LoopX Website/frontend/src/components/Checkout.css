@@ -1,0 +1,991 @@
+.checkout-page {
+  position: relative;
+  min-height: calc(100vh - 80px);
+  padding: 4rem 1.5rem 5rem;
+  max-width: 1500px;
+  margin: 0 auto;
+  color: #F5F0E8;
+}
+
+.checkout-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.checkout-eyebrow {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #C9A84C;
+  margin-bottom: 1rem;
+}
+
+.checkout-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.checkout-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+}
+
+.checkout-diamond {
+  color: #C9A84C;
+  font-size: 0.8rem;
+}
+
+.checkout-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #C9A84C 0%, #F0C040 50%, #8B6F2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.checkout-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #8A8070;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.checkout-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+/* Card brand picker */
+.card-brand-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.card-brand-option {
+  padding: 0.7rem 0.5rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  color: #F5F0E8;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.card-brand-option:hover {
+  border-color: rgba(201, 168, 76, 0.55);
+  color: #F0C040;
+}
+
+.card-brand-option.active {
+  border-color: #C9A84C;
+  background: linear-gradient(160deg, rgba(201, 168, 76, 0.22), rgba(201, 168, 76, 0.06));
+  color: #F0C040;
+  box-shadow: 0 6px 18px rgba(201, 168, 76, 0.2);
+}
+
+@media (max-width: 520px) {
+  .card-brand-picker {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Card preview */
+.card-preview {
+  aspect-ratio: 1.586 / 1;
+  max-width: 420px;
+  margin: 0 auto 1.6rem;
+  padding: 1.6rem 1.8rem;
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 60%, #1f1a10 100%),
+    radial-gradient(circle at 80% 20%, rgba(201, 168, 76, 0.35), transparent 60%);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(201, 168, 76, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #F5F0E8;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-preview::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 60%;
+  height: 180%;
+  background: linear-gradient(135deg, transparent 40%, rgba(201, 168, 76, 0.12) 50%, transparent 60%);
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+.card-preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-preview-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, #C9A84C, #F0C040);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Visa */
+.brand-visa {
+  -webkit-text-fill-color: initial;
+  background: none;
+}
+.brand-visa-text {
+  font-family: 'Arial Black', 'Inter', sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  color: #F0C040;
+  text-shadow:
+    1px 1px 0 #8B6F2E,
+    0 0 8px rgba(240, 192, 64, 0.5);
+}
+
+/* Mastercard */
+.brand-mastercard-wrap {
+  -webkit-text-fill-color: initial;
+  background: none;
+}
+.brand-mastercard {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding-left: 36px;
+}
+.brand-mastercard .mc-circle {
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+.brand-mastercard .mc-red {
+  left: 0;
+  background: #EB001B;
+  box-shadow: 0 0 10px rgba(235, 0, 27, 0.4);
+}
+.brand-mastercard .mc-yellow {
+  left: 14px;
+  background: #F79E1B;
+  box-shadow: 0 0 10px rgba(247, 158, 27, 0.4);
+}
+.brand-mastercard .mc-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: #F5F0E8;
+  text-transform: lowercase;
+  margin-left: 6px;
+  margin-top: 14px;
+}
+
+/* Amex */
+.brand-amex-wrap {
+  -webkit-text-fill-color: initial;
+  background: none;
+}
+.brand-amex .amex-box {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background: linear-gradient(135deg, #2E77BB, #1A4F8B);
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1.1;
+  border-radius: 3px;
+  box-shadow: 0 0 8px rgba(46, 119, 187, 0.5);
+}
+
+/* Discover */
+.brand-discover-wrap {
+  -webkit-text-fill-color: initial;
+  background: none;
+}
+.brand-discover {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: #F5F0E8;
+  position: relative;
+  padding-right: 24px;
+}
+.brand-discover::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FFA500, #E85D00);
+  box-shadow: 0 0 10px rgba(232, 93, 0, 0.5);
+}
+
+/* When the brand span has a specific brand class, reset the gradient text so nested logos render properly */
+.card-preview-brand.brand-visa,
+.card-preview-brand.brand-mastercard,
+.card-preview-brand.brand-amex,
+.card-preview-brand.brand-discover {
+  -webkit-text-fill-color: initial;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+
+.card-preview-chip {
+  width: 40px;
+  height: 30px;
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, #D4A574, #8B6F2E),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 6px);
+  background-blend-mode: multiply;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.card-preview-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  color: #F5F0E8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.card-preview-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.card-preview-bottom span {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8A8070;
+  margin-bottom: 0.3rem;
+}
+
+.card-preview-bottom strong {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: #F5F0E8;
+  text-transform: uppercase;
+}
+
+/* Sections */
+.checkout-section {
+  background: linear-gradient(160deg, #141414 0%, #0A0A0A 100%);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 14px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.checkout-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: #F5F0E8;
+  margin: 0 0 1.4rem;
+}
+
+.checkout-section-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #8A8070;
+  margin: -0.6rem 0 1.2rem;
+}
+
+.checkout-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.checkout-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.checkout-field label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #C9A84C;
+  margin-bottom: 0.5rem;
+}
+
+.checkout-field input,
+.checkout-field select {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #F5F0E8;
+  letter-spacing: 0.03em;
+  transition: all 0.3s ease;
+}
+
+.checkout-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A84C' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px;
+  padding-right: 2.6rem;
+}
+
+.checkout-field input:focus,
+.checkout-field select:focus {
+  outline: none;
+  border-color: #C9A84C;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15);
+}
+
+.checkout-field input[aria-invalid='true'] {
+  border-color: #8B1A1A;
+}
+
+.checkout-error {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #E8A0A0;
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+/* Installments */
+.installment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.6rem;
+}
+
+.installment-card {
+  text-align: left;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  cursor: pointer;
+  color: #F5F0E8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: all 0.3s ease;
+}
+
+.installment-card:hover {
+  border-color: rgba(201, 168, 76, 0.55);
+  transform: translateY(-1px);
+}
+
+.installment-card.active {
+  border-color: #C9A84C;
+  background: linear-gradient(160deg, rgba(201, 168, 76, 0.18), rgba(201, 168, 76, 0.05));
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.18);
+}
+
+.installment-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #C9A84C;
+}
+
+.installment-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.98rem;
+  color: #F0C040;
+  letter-spacing: 0.02em;
+}
+
+.installment-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #8A8070;
+}
+
+/* Summary */
+.checkout-summary {
+  padding: 2rem;
+  background: linear-gradient(160deg, #141414 0%, #0A0A0A 100%);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.checkout-summary h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: #F5F0E8;
+  margin: 0.4rem 0 1.2rem;
+}
+
+.checkout-items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.checkout-items::-webkit-scrollbar {
+  width: 4px;
+}
+.checkout-items::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.3);
+  border-radius: 2px;
+}
+
+.checkout-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+}
+
+.checkout-items li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.checkout-items strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  color: #F5F0E8;
+  font-size: 1rem;
+}
+
+.checkout-items span {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: #8A8070;
+  font-size: 0.88rem;
+}
+
+.checkout-items em {
+  font-style: normal;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: #C9A84C;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.checkout-totals {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.checkout-totals li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: 'Inter', sans-serif;
+}
+
+.checkout-totals span {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8A8070;
+}
+
+.checkout-totals strong {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #F5F0E8;
+}
+
+.checkout-total-row {
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.25);
+}
+
+.checkout-total-row span {
+  color: #C9A84C;
+}
+
+.checkout-total-row strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: #F0C040;
+}
+
+.checkout-monthly-row {
+  font-family: 'Cormorant Garamond', serif !important;
+}
+
+.checkout-monthly-row span {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.95rem;
+  color: #8A8070;
+}
+
+.checkout-monthly-row strong {
+  color: #C9A84C;
+}
+
+/* Buttons */
+.checkout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1.6rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  background: transparent;
+  color: #F5F0E8;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.checkout-btn.full {
+  width: 100%;
+  margin-bottom: 0.7rem;
+}
+
+.checkout-btn.full:last-child {
+  margin-bottom: 0;
+}
+
+.checkout-btn.primary {
+  background: linear-gradient(135deg, #C9A84C 0%, #F0C040 100%);
+  color: #0A0A0A;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.checkout-btn.primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 26px rgba(201, 168, 76, 0.35);
+}
+
+.checkout-btn.primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.checkout-btn.ghost:hover:not(:disabled) {
+  border-color: #C9A84C;
+  color: #F0C040;
+}
+
+.checkout-secure {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8A8070;
+}
+
+/* Success */
+.checkout-success {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 4rem 2.5rem;
+  text-align: center;
+  background: linear-gradient(160deg, #141414 0%, #0A0A0A 100%);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 0 60px rgba(201, 168, 76, 0.15);
+  animation: checkoutSuccessIn 0.6s ease;
+}
+
+@keyframes checkoutSuccessIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.checkout-success-diamond {
+  display: block;
+  font-size: 2.4rem;
+  color: #C9A84C;
+  margin-bottom: 1rem;
+  animation: checkoutSuccessSpin 1.2s ease;
+}
+
+.checkout-success-watch {
+  display: inline-block;
+  margin-bottom: 1.4rem;
+  filter: drop-shadow(0 0 24px rgba(201, 168, 76, 0.45));
+  animation: checkoutSuccessSpin 1.4s ease;
+}
+
+@keyframes checkoutSuccessSpin {
+  from { transform: rotate(0deg) scale(0.5); opacity: 0; }
+  to { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+
+/* Confirm dialog */
+.checkout-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.checkout-confirm-dialog {
+  max-width: 460px;
+  width: 100%;
+  padding: 2.4rem 2rem 2rem;
+  background: linear-gradient(160deg, #1a1a1a 0%, #0A0A0A 100%);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(201, 168, 76, 0.12);
+  text-align: center;
+  animation: checkoutSuccessIn 0.35s ease;
+}
+
+.checkout-confirm-diamond {
+  display: block;
+  font-size: 1.6rem;
+  color: #C9A84C;
+  margin-bottom: 0.8rem;
+}
+
+.checkout-confirm-dialog h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #C9A84C 0%, #F0C040 50%, #8B6F2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 1rem;
+}
+
+.checkout-confirm-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #F5F0E8;
+  margin: 0 0 1.6rem;
+}
+
+.checkout-confirm-text strong {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  color: #F0C040;
+  letter-spacing: 0.03em;
+}
+
+.checkout-confirm-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.1rem 1.4rem;
+  margin: 0 auto 1.4rem;
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(240, 192, 64, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(20, 20, 20, 0.9), rgba(10, 10, 10, 0.9));
+  box-shadow:
+    inset 0 1px 0 rgba(240, 192, 64, 0.15),
+    0 6px 24px rgba(0, 0, 0, 0.4);
+  max-width: 320px;
+}
+
+.checkout-confirm-amount-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 232, 0.55);
+}
+
+.checkout-confirm-amount-value {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 2.4rem;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #F0C040 0%, #C9A84C 50%, #8B6F2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 28px rgba(240, 192, 64, 0.18);
+  line-height: 1.1;
+}
+
+.checkout-confirm-amount-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: rgba(245, 240, 232, 0.75);
+  margin-top: 0.2rem;
+}
+
+.checkout-confirm-amount-sub strong {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  color: #F0C040;
+  letter-spacing: 0.02em;
+}
+
+.checkout-confirm-actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.checkout-confirm-actions .checkout-btn {
+  flex: 1;
+  min-width: 140px;
+}
+
+.checkout-success h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  background: linear-gradient(135deg, #C9A84C 0%, #F0C040 50%, #8B6F2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0.8rem 0 1rem;
+}
+
+.checkout-success-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #8A8070;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto 1.4rem;
+}
+
+.checkout-success-summary {
+  list-style: none;
+  padding: 1.2rem 1rem;
+  margin: 0 auto 1.8rem;
+  max-width: 440px;
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.checkout-success-summary li {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+}
+
+.checkout-success-summary span {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8A8070;
+  align-self: center;
+}
+
+.checkout-success-summary strong {
+  color: #F0C040;
+  letter-spacing: 0.05em;
+}
+
+.checkout-success-actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1100px) {
+  .checkout-layout {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Decorative quote (stacked beneath summary) */
+.checkout-quote {
+  flex: 1;
+  min-height: 600px;
+  padding: 3rem 1.8rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(20, 20, 20, 0.6) 0%, rgba(10, 10, 10, 0.8) 100%);
+}
+
+.checkout-quote-mark {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  line-height: 0.5;
+  margin-top: 0.4rem;
+  background: linear-gradient(135deg, #C9A84C 0%, #F0C040 50%, #8B6F2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.checkout-quote-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  margin: 0;
+  background: linear-gradient(135deg, #C9A84C 0%, #F0C040 50%, #8B6F2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.checkout-quote-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: #C9A84C;
+  opacity: 0.85;
+}
+
+.checkout-quote-sub em {
+  color: #F0C040;
+  font-style: italic;
+}
+
+.checkout-quote-attrib {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #C9A84C;
+  opacity: 0.75;
+}
+
+.checkout-quote-divider {
+  display: block;
+  font-size: 0.8rem;
+  color: #C9A84C;
+  opacity: 0.5;
+  margin: 0.6rem 0 0.3rem;
+}
+
+.checkout-page {
+  position: relative;
+}
